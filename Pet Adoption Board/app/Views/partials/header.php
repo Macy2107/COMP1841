@@ -1,4 +1,9 @@
 <?php
+//   /            -> ''          /myposts/edit/3 -> 'myposts'
+//   /profiles/1  -> 'profiles'  /donate         -> 'donate'
+$requestPath = parse_url($_SERVER['REQUEST_URI'] ?? '/', PHP_URL_PATH) ?: '/';
+$section     = explode('/', trim($requestPath, '/'))[0];
+
 
 $navLinks = [
 ['label' => 'Homepage',     'href' => '/',         'key' => ''],
