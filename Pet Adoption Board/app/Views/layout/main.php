@@ -11,3 +11,9 @@
     <link href="https://fonts.googleapis.com/css2?family=Ubuntu+Sans+Mono:wght@400;500;700&amp;display=swap" rel="stylesheet">
     <body>
     <?php require __DIR__ . '/partials/header.php/'?>
+     <main class='site-main'>
+         <?php require __DIR__ . '/partials/main.php/'?>
+    <?php require __DIR__ . '/partials/footer.php/'?>
+    </body>
+</head>
+</html>
