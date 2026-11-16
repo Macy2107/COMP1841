@@ -6,5 +6,6 @@ return [
         "name" => "pet_adoption_board",
         "user" => "root",
         "pass" => "root",
+        "socket" => "/Applications/XAMPP/xamppfiles/var/mysql/mysql.sock",
     ],
 ];
