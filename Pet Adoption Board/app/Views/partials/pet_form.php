@@ -26,3 +26,29 @@
             <option value="Female" <?= ($pet["gender"] ?? "") === "Female" ? "selected" : "" ?>>Female</option>
         </select>
     </label>
+
+            <label class="compact-field upload-field">Images/Videos
+                <input type="text" name="image" placeholder="Paste an image link (https://...)"
+                       value="<?= e($image["file_path"] ?? "") ?>">
+            </label>
+        </div>
+
+        <div class="col-md-6 d-flex flex-column">
+            <label class="compact-field">Email
+                <input type="email" name="email" required value="<?= e($pet["email"] ?? "") ?>">
+            </label>
+
+            <label class="compact-field">Address
+                <input type="text" name="address" value="<?= e($pet["address"] ?? "") ?>">
+            </label>
+
+            <label class="compact-field story-compact">Story
+                <textarea name="story"><?= e($pet["story"] ?? "") ?></textarea>
+            </label>
+
+            <div class="mt-auto text-end">
+                <button type="submit" class="small-pill"><?= e($button) ?></button>
+            </div>
+        </div>
+    </div>
+</form>
