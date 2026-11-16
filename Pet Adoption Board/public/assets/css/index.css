@@ -151,7 +151,8 @@ body { font-family: "Ubuntu Sans Mono", monospace; background: var(--cream); }
     font-weight: 700;
 }
 
-.hero-image {
+/* 21/8 to make the image looks not too stretched */
+.hero-banner {
     width: 100%;
     height: clamp(270px, 34vw, 491px);
     border: 1px solid #000;
