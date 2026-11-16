@@ -1,6 +1,6 @@
 <?php
 return [
-    "base_url" => "/COMP1841/Pet%20Adoption%20Board/public",
+    "base_url" => "/COMP1841/Pet Adoption Board/public",
     "db" => [
         "host" => "localhost",
         "name" => "pet_adoption_board",
