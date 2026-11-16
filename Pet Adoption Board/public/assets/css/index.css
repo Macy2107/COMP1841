@@ -303,6 +303,27 @@ body { font-family: "Ubuntu Sans Mono", monospace; background: var(--cream); }
     line-height: 1.15;
 }
 
+/* Add button: right-aligned, no title above it */
+.posts-head {
+    display: flex;
+    justify-content: flex-end;
+    padding: 20px 0 10px;
+}
+
+.pill-sm {
+    display: inline-block;
+    min-width: 130px;
+    padding: 4px 18px;
+    font-size: 1.1rem;
+    text-align: center;
+    text-decoration: none;   /* removes the underline on the button text */
+    cursor: pointer;
+}
+
+.pill-danger { background: var(--cream); color: #a33; }
+
+.post-controls { justify-content: center; gap: 12px; min-height: 0; }
+
 .form-success {
     margin: 8px 0 0;
     text-align: center;
