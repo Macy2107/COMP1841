@@ -1,3 +1,7 @@
+<?php /** @var array $title */ ?>
+<?php /** @var array $action */ ?>
+<?php /** @var array $species */ ?>
+<?php /** @var array $button */ ?>
 <h1><?= e($title) ?></h1>
 <form method="post" action="<?= $action ?>" class="form">
     <input type="hidden" name="id" value="<?= e($pet["id"] ?? "") ?>">
