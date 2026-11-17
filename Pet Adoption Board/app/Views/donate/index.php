@@ -6,7 +6,7 @@
     <h1>Actions louder than words</h1>
     <div class="donate-qr">
       <p>If you want to become a part of our team, donate now !</p>
-      <img src="/assets/images/qr.png" alt="QR code to donate">
+      <img src="<?=BASE_URL?>/assets/images/qr.png" alt="QR code to donate">
     </div>
   </div>
 </section>
