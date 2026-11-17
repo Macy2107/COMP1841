@@ -1,36 +1,45 @@
-<?php /** @var array $title */ ?>
-<?php /** @var array $action */ ?>
-<?php /** @var array $species */ ?>
-<?php /** @var array $button */ ?>
-<h1><?= e($title) ?></h1>
-<form method="post" action="<?= $action ?>" class="form">
+<?php
+$action = $action ?? BASE_URL . "/myposts/create";
+$button = $button ?? "Post";
+$pet    = $pet    ?? [];
+$images = $images ?? [];
+if (!$images) { $images = [["file_path" => ""]]; }   // always show at least one link box
+?>
+<form method="post" action="<?= $action ?>" class="pet-submit-card">
     <input type="hidden" name="id" value="<?= e($pet["id"] ?? "") ?>">
 
-    <label>Name <input type="text" name="name" required value="<?= e($pet["name"] ?? "") ?>"></label>
-    <label>Age <input type="text" name="age" value="<?= e($pet["age"] ?? "") ?>"></label>
-
-    <label>Type
-        <select name="species_id">
-            <?php foreach ($species as $s): ?>
-                <option value="<?= $s["species_id"] ?>"
-                    <?= ($pet["species_id"] ?? "") == $s["species_id"] ? "selected" : "" ?>>
-                    <?= e($s["species_type"]) ?>
-                </option>
-            <?php endforeach; ?>
-        </select>
-    </label>
-
-    <label>Gender
-        <select name="gender">
-            <option value="Male"   <?= ($pet["gender"] ?? "") === "Male" ? "selected" : "" ?>>Male</option>
-            <option value="Female" <?= ($pet["gender"] ?? "") === "Female" ? "selected" : "" ?>>Female</option>
-        </select>
-    </label>
-
-            <label class="compact-field upload-field">Images/Videos
-                <input type="text" name="image" placeholder="Paste an image link (https://...)"
-                       value="<?= e($image["file_path"] ?? "") ?>">
+    <div class="row">
+        <div class="col-md-6">
+            <label class="compact-field">Name
+                <input type="text" name="name" required value="<?= e($pet["name"] ?? "") ?>">
             </label>
+
+            <label class="compact-field">Age
+                <input type="text" name="age" value="<?= e($pet["age"] ?? "") ?>">
+            </label>
+
+            <label class="compact-field">Type
+                <input type="text" name="type" required placeholder="Dog, cat, hamster..." value="<?= e($pet["type"] ?? "") ?>">
+            </label>
+
+            <label class="compact-field">Gender
+                <select name="gender">
+                    <option value="Male"   <?= strtolower($pet["gender"] ?? "") === "male" ? "selected" : "" ?>>Male</option>
+                    <option value="Female" <?= strtolower($pet["gender"] ?? "") === "female" ? "selected" : "" ?>>Female</option>
+                </select>
+            </label>
+
+            <!-- One box per image/video link; the button adds more -->
+            <div class="image-list">
+                <?php foreach ($images as $img): ?>
+                    <label class="compact-field upload-field">
+                        <span class="lbl">Images/Videos</span>
+                        <input type="text" name="images[]" placeholder="Paste an image or video link"
+                               value="<?= e($img["file_path"] ?? "") ?>">
+                    </label>
+                <?php endforeach; ?>
+            </div>
+            <button type="button" class="link-add">+ Add another link</button>
         </div>
 
         <div class="col-md-6 d-flex flex-column">

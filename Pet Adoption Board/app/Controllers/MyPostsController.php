@@ -2,26 +2,48 @@
 namespace App\Controllers;
 
 use App\Core\Controller;
+use App\Models\Pet;
+use PDOException;
 
-class MyPostsController extends Controller{
-    public function index(){
-        $this -> renderView('home/index');
-    }
-    public function index($id = null) {
+class MyPostsController extends Controller
+{
+    private Pet $pet;
+
+    public function __construct() { $this->pet = new Pet(); }
+
+    // /myposts  and  /myposts?q=cat
+    public function index($id = null)
+    {
         try {
-            $this->render("myposts/index", ["title" => "My Posts", "pets" => $this->pet->all()]);
+            $q = trim($_GET["q"] ?? "");
+            $this->render("myposts/index", [
+                "title" => "My Posts",
+                "pets"  => $this->pet->all($q),
+                "q"     => $q,
+            ]);
         } catch (PDOException $e) {
             $this->error("Cannot load posts: " . $e->getMessage());
         }
     }
 
-}
+    public function create($id = null)
+    {
+        try {
+            if (isset($_POST["name"])) {
+                $this->pet->save($this->petFromForm(), $this->imagesFromForm());
+                $this->redirect("/myposts");
+            }
+            $this->render("myposts/create", ["title" => "Add a new pet"]);
+        } catch (PDOException $e) {
+            $this->error("Error adding pet: " . $e->getMessage());
+        }
+    }
 
     public function edit($id = null)
     {
         try {
             if (isset($_POST["name"])) {
-                $this->pet->save($this->petFromForm(), trim($_POST["image"] ?? ""));
+                $this->pet->save($this->petFromForm(), $this->imagesFromForm());
                 $this->redirect("/myposts");
             }
             $pet = $this->pet->find($id);
@@ -29,13 +51,10 @@ class MyPostsController extends Controller{
                 $this->error("Pet not found");
                 return;
             }
-            $this->renderView("myposts/edit", [
-                "title"   => "Edit pet",
-                "pet"     => $pet,
-                "image"   => $this->pet->image($id),
-                "species" => $this->pet->species(),
-                "errors"  => $this->takeFlash('errors', []),
-                "old"     => $this->takeFlash('old', []),
+            $this->render("myposts/edit", [
+                "title"  => "Edit pet",
+                "pet"    => $pet,
+                "images" => $this->pet->images($id),
             ]);
         } catch (PDOException $e) {
             $this->error("Error editing pet: " . $e->getMessage());
@@ -45,11 +64,7 @@ class MyPostsController extends Controller{
     public function delete($id = null)
     {
         try {
-            if (isset($_POST["id"])) {
-                $this->pet->delete($_POST["id"]);
-            } elseif ($id) {
-                $this->pet->delete($id);
-            }
+            $this->pet->delete($_POST["id"]);
             $this->redirect("/myposts");
         } catch (PDOException $e) {
             $this->error("Cannot delete: " . $e->getMessage());
@@ -59,15 +74,19 @@ class MyPostsController extends Controller{
     private function petFromForm()
     {
         return [
-            "id"        => $_POST["id"] ?? "",
-            "name"      => $_POST["name"] ?? "",
-            "species_id"=> $_POST["species_id"] ?? $_POST["type"] ?? 1,
-            "age"       => $_POST["age"] ?? "",
-            "gender"    => $_POST["gender"] ?? "",
-            "email"     => $_POST["email"] ?? "",
-            "address"   => $_POST["address"] ?? "",
-            "story"     => $_POST["story"] ?? "",
-            "status"    => $_POST["status"] ?? "available",
+            "id"      => $_POST["id"] ?? "",
+            "name"    => $_POST["name"],
+            "type"    => $_POST["type"] ?? "",
+            "age"     => $_POST["age"] ?? "",
+            "gender"  => $_POST["gender"] ?? "",
+            "email"   => $_POST["email"] ?? "",
+            "address" => $_POST["address"] ?? "",
+            "story"   => $_POST["story"] ?? "",
         ];
+    }
+
+    private function imagesFromForm()
+    {
+        return array_values(array_filter(array_map("trim", $_POST["images"] ?? [])));
     }
 }

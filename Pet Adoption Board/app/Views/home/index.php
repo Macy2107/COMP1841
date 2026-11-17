@@ -1,13 +1,8 @@
 <?php
 /** @var int $availableCount */
-/** @var array|false|null $adoptedStory */
 /** @var array $waiting */
-/** @var array $species */
-/** @var array $errors */
-/** @var array $old */
 ?>
-<div class="home-content">
-    <p class="hope-line">This website is the only hope for the lovely friends who are looking for a new life !</p>
+<p class="hope-line">This website is the only hope for the lovely friends who are looking for a new life !</p>
 
 <!-- .hero-image paints dogs.png as a CSS background, so it is an empty div -->
 <div class="hero-image" role="img" aria-label="Dogs waiting for a new home"></div>
@@ -38,6 +33,18 @@
         </div>
     </div>
 
-    <!-- Blank space: pets from the CRUD will be listed here later -->
-    <div class="home-spacer"></div>
+    <?php if (!empty($waiting)): ?>
+        <h2 class="waiting-title">Others are waiting for a new home</h2>
+
+        <div class="pet-gallery row g-4">
+            <?php foreach ($waiting as $pet): ?>
+                <div class="col-md-4">
+                    <a class="gallery-card" href="<?= BASE_URL ?>/profiles/show/<?= (int)$pet["id"] ?>">
+                        <?= media_html($pet["file_path"] ?? "", $pet["name"]) ?>
+                        <span>Click here for more details</span>
+                    </a>
+                </div>
+            <?php endforeach; ?>
+        </div>
+    <?php endif; ?>
 </div>

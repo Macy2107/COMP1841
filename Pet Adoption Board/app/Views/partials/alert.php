@@ -1,16 +1,8 @@
 <?php
-// Shows one-off messages. A controller passes them in the view data, e.g.
-//   $this->view('myposts/index', ['success' => 'Post updated.']);
-//   $this->view('home/index',    ['error'   => 'Something went wrong.']);
+/** @var string $title */
+/** @var string $message */
 ?>
-<?php if (!empty($success) && is_string($success)): ?>
-  <div class="alert alert-success" role="status">
-    <?= htmlspecialchars($success, ENT_QUOTES, 'UTF-8') ?>
-  </div>
-<?php endif; ?>
-
-<?php if (!empty($error) && is_string($error)): ?>
-  <div class="alert alert-error" role="alert">
-    <?= htmlspecialchars($error, ENT_QUOTES, 'UTF-8') ?>
-  </div>
-<?php endif; ?>
+<div class="container py-4">
+    <h2><?= e($title ?? "Error") ?></h2>
+    <p style="color:#a33;"><?= e($message ?? "") ?></p>
+</div>

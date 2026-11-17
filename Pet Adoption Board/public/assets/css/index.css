@@ -1,15 +1,4 @@
-/* Source: Figma Code Generation from AI recommendation */
-/* Date created: 15 Nov 2026 */
-/* Copyright: Bui Huynh Hai My 001512587*/
-@import "bootstrap/dist/css";
-
-/* Style the wireframe */
-:root {
-    --cream: #FFF8F0;  /* page background */
-    --mint:  #CFE2D2;  /* cards, footer */
-    --green: #83AF98;  /* Donate button, links, accents */
-}
-body { font-family: "Ubuntu Sans Mono", monospace; background: var(--cream); }
+@import "bootstrap";
 
 @font-face {
     font-family: "Inter:Extra Bold";
@@ -151,12 +140,11 @@ body { font-family: "Ubuntu Sans Mono", monospace; background: var(--cream); }
     font-weight: 700;
 }
 
-/* 21/8 to make the image looks not too stretched */
-.hero-banner {
+.hero-image {
     width: 100%;
     height: clamp(270px, 34vw, 491px);
     border: 1px solid #000;
-    background: url("Pet Adoption Board/public/assets/images/dogs.png") center 50% / cover no-repeat;
+    background: url("../images/dogs.png") center 35% / cover no-repeat;
 }
 
 .home-content {
@@ -164,40 +152,9 @@ body { font-family: "Ubuntu Sans Mono", monospace; background: var(--cream); }
     padding-bottom: 70px;
 }
 
-/* Form card, same width as the banner */
-.home-form {
-    background: #CFE2D2;
-    border-radius: 14px;
-    padding: 24px;
-    margin-top: 24px;
-}
-.home-form form { display: grid; gap: 14px; }
-.home-form label { display: grid; gap: 6px; }
-.home-form input,
-.home-form select,
-.home-form textarea {
-    width: 100%;
-    box-sizing: border-box;
-    padding: 10px 12px;
-    border: 1px solid #83AF98;
-    border-radius: 8px;
-    background: #fff;
-    font: inherit;
-}
-.home-form button {
-    justify-self: start;
-    background: #83AF98;
-    color: #fff;
-    border: 0;
-    border-radius: 999px;
-    padding: 10px 28px;
-    font: inherit;
-    cursor: pointer;
-}
-.home-form button:hover { background: #6f9a83; }
-
-@media (max-width: 600px) {
-    .home-hero { aspect-ratio: 4 / 3; }
+/* Fixed to the image link */
+.compact-field.upload-field input {
+    color: #000;
 }
 
 .help-title {
@@ -769,20 +726,9 @@ textarea:focus-visible {
     }
 }
 
-/* From layout */
-:root { --bg:#FFF8F0; --soft:#CFE2D2; --main:#83AF98; --text:#2b2b2b; }
-* { box-sizing: border-box; }
-body { margin:0; background:var(--bg); color:var(--text); font-family:"Ubuntu Sans Mono", monospace; }
-.container { max-width:960px; margin:0 auto; padding:24px; }
 
-.grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(240px,1fr)); gap:16px; }
-.card { background:var(--soft); border-radius:12px; padding:16px; }
-.card img { width:100%; height:180px; object-fit:cover; border-radius:8px; }
-.badge { font-size:.75rem; background:var(--main); color:#fff; padding:2px 8px; border-radius:999px; }
-
-.form { display:grid; gap:12px; max-width:520px; }
-.form input, .form select, .form textarea { width:100%; padding:8px; border:1px solid var(--main); border-radius:6px; font:inherit; }
-
-.btn, button { background:var(--main); color:#fff; border:0; padding:8px 16px; border-radius:6px; cursor:pointer; text-decoration:none; font:inherit; }
-.btn-danger { background:#c0564b; }
-.alert { background:#f8d7da; padding:12px; border-radius:6px; }
+/* Videos on the profile page match the pictures */
+.profile-card .post-video { aspect-ratio: 575 / 441; border-radius: 39px; }
+.gallery-card .post-video { aspect-ratio: 1.4; border-radius: 30px; }
+.gallery-card { text-decoration: none; }
+.gallery-card small { display: block; color: var(--sage); }

@@ -1,15 +1,12 @@
 {
-  "name": "vendor_name/Pet Adoption Board",
-  "description": "description",
-  "minimum-stability": "stable",
+  "name": "mac/pet-adoption-board",
+  "description": "Pet Adoption Board",
   "license": "proprietary",
-  "authors": [
-    {
-      "name": "mac",
-      "email": "email@example.com"
+  "minimum-stability": "stable",
+  "require": {},
+  "autoload": {
+    "psr-4": {
+      "App\\": "app/"
     }
-  ],
-  "require": {
-    "": ""
   }
 }

@@ -9,10 +9,10 @@ class Pet
 
     public function __construct() { $this->db = new Database(); }
 
-    // Pet columns, species name + first image
+    // Pet + species name (as "type") + its first image
     private function baseSelect()
     {
-        return "SELECT pets.*, species.species_type,
+        return "SELECT pets.*, species.species_type, species.species_type AS type,
                        (SELECT file_path FROM pet_images
                         WHERE pet_images.pet_id = pets.id
                         ORDER BY pet_images.id LIMIT 1) AS file_path
@@ -20,21 +20,24 @@ class Pet
                 JOIN species ON species.species_id = pets.species_id";
     }
 
-    public function all()
+    // All pets, or only the ones matching the search text
+    public function all($search = "")
     {
-        return $this->db->query($this->baseSelect() . " ORDER BY pets.id DESC")->fetchAll();
+        $sql    = $this->baseSelect();
+        $params = [];
+        $search = trim($search);
+
+        if ($search !== "") {
+            $sql .= " WHERE (pets.name LIKE :q1 OR species.species_type LIKE :q2
+                          OR pets.address LIKE :q3 OR pets.story LIKE :q4)";
+            $params = ["q1" => "%$search%", "q2" => "%$search%", "q3" => "%$search%", "q4" => "%$search%"];
+        }
+        return $this->db->query($sql . " ORDER BY pets.id DESC", $params)->fetchAll();
     }
 
     public function countAvailable()
     {
         return $this->db->query("SELECT COUNT(*) FROM pets WHERE status = 'available'")->fetchColumn();
-    }
-
-    public function latestAdopted()
-    {
-        return $this->db->query(
-            $this->baseSelect() . " WHERE pets.status = 'adopted' ORDER BY pets.id DESC LIMIT 1"
-        )->fetch();
     }
 
     public function waiting($limit = 3)
@@ -47,30 +50,68 @@ class Pet
 
     public function find($id)
     {
-        return $this->db->find("pets", "id", $id)[0] ?? null;
+        return $this->db->query(
+            "SELECT pets.*, species.species_type AS type
+             FROM pets
+             JOIN species ON species.species_id = pets.species_id
+             WHERE pets.id = :id",
+            ["id" => $id]
+        )->fetch() ?: null;
     }
 
-    public function species()
+    // Ids of the profile before and after this one (null if there is none)
+    public function neighbours($id)
     {
-        return $this->db->query("SELECT * FROM species")->fetchAll();
+        $prev = $this->db->query("SELECT MAX(id) FROM pets WHERE id < :id", ["id" => $id])->fetchColumn();
+        $next = $this->db->query("SELECT MIN(id) FROM pets WHERE id > :id", ["id" => $id])->fetchColumn();
+        return ["prev" => $prev ?: null, "next" => $next ?: null];
     }
 
-    public function image($petId)
+    public function setStatus($id, $status)
     {
-        return $this->db->find("pet_images", "pet_id", $petId)[0] ?? null;
+        if (!in_array($status, ["available", "pending", "adopted"], true)) return;
+        $this->db->query("UPDATE pets SET status = :s WHERE id = :id", ["s" => $status, "id" => $id]);
     }
 
-    public function save($values, $imagePath)
+    public function images($petId)
     {
+        return $this->db->query(
+            "SELECT * FROM pet_images WHERE pet_id = :id ORDER BY id",
+            ["id" => $petId]
+        )->fetchAll();
+    }
+
+    public function save($values, $imagePaths = [])
+    {
+        $name = $values["type"] ?? $values["species_id"] ?? "";
+        $values["species_id"] = $this->speciesId($name);
+        unset($values["type"]);
+
         $petId = $this->db->save("pets", "id", $values);
-        $image = $this->image($petId);
 
-        $this->db->save("pet_images", "id", [
-            "id"        => $image["id"] ?? "",
-            "pet_id"    => $petId,
-            "file_path" => $imagePath,
-        ]);
+        $this->db->delete("pet_images", "pet_id", $petId);
+        foreach ((array)$imagePaths as $path) {
+            $path = trim($path);
+            if ($path !== "") {
+                $this->db->insert("pet_images", ["pet_id" => $petId, "file_path" => $path]);
+            }
+        }
         return $petId;
+    }
+
+    private function speciesId($name)
+    {
+        $name = trim((string)$name) ?: "Other";
+
+        if (ctype_digit($name)) {
+            $row = $this->db->query("SELECT species_id FROM species WHERE species_id = :n", ["n" => $name])->fetch();
+            if ($row) return $row["species_id"];
+        }
+
+        $row = $this->db->query("SELECT species_id FROM species WHERE species_type = :n", ["n" => $name])->fetch();
+        if ($row) return $row["species_id"];
+
+        return $this->db->insert("species", ["species_type" => $name]);
     }
 
     public function delete($id)

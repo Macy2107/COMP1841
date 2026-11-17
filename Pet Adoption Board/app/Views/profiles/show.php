@@ -1,21 +1,75 @@
 <?php
+/** @var array $pet */
+/** @var array $images */
+/** @var int|null $prevId */
+/** @var int|null $nextId */
+$first  = array_shift($images);   // first image big, the rest as thumbnails
+$adopted = ($pet["status"] ?? "") === "adopted";
+?>
+<div class="container profile-page">
+    <div class="profile-card">
+        <div class="row g-4">
 
-    <?php foreach ($pets as $pet): ?>
-        <div class="post-row row align-items-center">
-            <div class="col-md-3">
-                <?php if (!empty($pet["file_path"])): ?>
-                    <img class="post-image" src="<?= BASE_URL . "/" . e($pet["file_path"]) ?>" alt="<?= e($pet["name"]) ?>">
+            <div class="col-lg-6">
+                <?php if ($first): ?>
+                    <?= media_html($first["file_path"], $pet["name"], "profile-image") ?>
+                <?php else: ?>
+                    <div class="post-placeholder">No image</div>
+                <?php endif; ?>
+
+                <?php if ($images): ?>
+                    <div class="profile-thumbs">
+                        <?php foreach ($images as $img): ?>
+                            <?= media_html($img["file_path"], $pet["name"], "thumb-image") ?>
+                        <?php endforeach; ?>
+                    </div>
+                <?php endif; ?>
+
+                <?php if (!empty($pet["created_at"])): ?>
+                    <p class="created-date">Posted on <?= e(date("d M Y", strtotime($pet["created_at"]))) ?></p>
                 <?php endif; ?>
             </div>
 
-            <div class="col-md-6 pet-details">
-                <p><b>Name:</b> <?= e($pet["name"]) ?></p>
-                <p><b>Type:</b> <?= e($pet["type"] ?? "") ?></p>
-                <p><b>Age:</b> <?= e($pet["age"]) ?></p>
+            <div class="col-lg-6 profile-fields">
+                <label class="profile-field"><span>Name</span>
+                    <input type="text" readonly value="<?= e($pet["name"]) ?>"></label>
+                <label class="profile-field"><span>Type</span>
+                    <input type="text" readonly value="<?= e($pet["type"] ?? "") ?>"></label>
+                <label class="profile-field"><span>Age</span>
+                    <input type="text" readonly value="<?= e($pet["age"]) ?>"></label>
+                <label class="profile-field"><span>Gender</span>
+                    <input type="text" readonly value="<?= e($pet["gender"]) ?>"></label>
+                <label class="profile-field"><span>Status</span>
+                    <input type="text" readonly value="<?= e(ucfirst($pet["status"])) ?>"></label>
+                <label class="profile-field"><span>Email</span>
+                    <input type="text" readonly value="<?= e($pet["email"] ?? "") ?>"></label>
+                <label class="profile-field"><span>Address</span>
+                    <input type="text" readonly value="<?= e($pet["address"] ?? "") ?>"></label>
+                <label class="profile-field"><span>Story</span>
+                    <textarea readonly><?= e($pet["story"] ?? "") ?></textarea></label>
             </div>
-            <div class="col-md-3 text-center">
-                <a class="text-action" href="<?= BASE_URL ?>/profiles/show/<?= $pet["id"] ?>">Click here for more details</a>
-            </div>
+
         </div>
-    <?php endforeach; ?>
+
+        <div class="profile-actions">
+            <?php if ($prevId): ?>
+                <a class="text-action" href="<?= BASE_URL ?>/profiles/show/<?= (int)$prevId ?>">click to previous profile</a>
+            <?php else: ?>
+                <span></span>
+            <?php endif; ?>
+
+            <form method="post" action="<?= BASE_URL ?>/profiles/adopt" class="m-0">
+                <input type="hidden" name="id" value="<?= (int)$pet["id"] ?>">
+                <button type="submit" class="adopt-btn" <?= $adopted ? "disabled" : "" ?>>
+                    <?= $adopted ? "Adopted" : "Adopt" ?>
+                </button>
+            </form>
+
+            <?php if ($nextId): ?>
+                <a class="text-action" href="<?= BASE_URL ?>/profiles/show/<?= (int)$nextId ?>">click to next profile</a>
+            <?php else: ?>
+                <span></span>
+            <?php endif; ?>
+        </div>
+    </div>
 </div>
