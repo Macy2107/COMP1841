@@ -14,8 +14,8 @@
 <section class="social">
   <h2>Social networks</h2>
   <ul>
-    <!-- replace the # links with your own profiles -->
-    <li><a href="#" rel="noopener">My LinkedIn</a></li>
-    <li><a href="#" rel="noopener">My GitHub</a></li>
+
+    <li><a href="https://www.linkedin.com/in/hai-my-bui-huynh-754615392/" rel="noopener">My LinkedIn</a></li>
+    <li><a href="https://www.linkedin.com/in/hai-my-bui-huynh-754615392/" rel="noopener">My GitHub</a></li>
   </ul>
 </section>
