@@ -8,4 +8,8 @@ return [
         "pass" => "root",
         "socket" => "/Applications/XAMPP/xamppfiles/var/mysql/mysql.sock",
     ],
+    "mail" => [
+        "username" => "macy.buihuynh@gmail.com",
+        "password" => "Macybb123"
+    ]
 ];
