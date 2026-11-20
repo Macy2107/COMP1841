@@ -4,7 +4,6 @@ namespace App\Core;
 use App\Controllers\HomeController;
 use App\Controllers\MyPostsController;
 use App\Controllers\ProfilesController;
-use App\Controllers\DonateController;
 
 class App {
     public function run() {
