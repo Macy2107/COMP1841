@@ -16,6 +16,7 @@
   <ul>
 
     <li><a href="https://www.linkedin.com/in/hai-my-bui-huynh-754615392/" rel="noopener">My LinkedIn</a></li>
+      <img src="/assets/97563.svg" alt="" />
     <li><a href="https://www.linkedin.com/in/hai-my-bui-huynh-754615392/" rel="noopener">My GitHub</a></li>
   </ul>
 </section>
