@@ -7,9 +7,8 @@ class Database
 {
     protected PDO $db;
 
-    public function __construct()
-    {
-        $c = (require __DIR__ . "/../../config/config.php")["db"];
+    public function __construct() {
+        $connect = (require __DIR__ . "/../../config/config.php")["db"];
 
         $this->db = new PDO(
             "mysql:unix_socket={$c['socket']};dbname={$c['name']};charset=utf8mb4",
