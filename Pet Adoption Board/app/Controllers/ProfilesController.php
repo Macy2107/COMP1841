@@ -61,4 +61,23 @@ class ProfilesController extends Controller
             $this->error("Cannot adopt: " . $e->getMessage());
         }
     }
+
+    // app/Controllers/ProfilesController.php
+    public function sendMail() {
+        $pet = (new Pet())->findWithOwner($_POST['pet_id']);
+        $body = "From: {$_POST['sender_name']} ({$_POST['sender_email']})\n\n{$_POST['message']}";
+
+        try {
+            (new MailService())->send(
+                $pet['owner_email'], $pet['full_name'],
+                $_POST['sender_name'], $_POST['sender_email'],
+                "Adoption enquiry for {$pet['name']}", $body
+            );
+            $_SESSION['alert'] = 'Email sent!';
+        } catch (Exception $e) {
+            $_SESSION['alert'] = 'Could not send email.';
+        }
+        header('Location: /profiles/show/' . $pet['id']);
+        exit;
+    }
 }
