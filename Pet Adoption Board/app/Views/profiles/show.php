@@ -17,6 +17,7 @@ $adopted = ($pet["status"] ?? "") === "adopted";
                     <div class="post-placeholder">No image</div>
                 <?php endif; ?>
 
+                <!-- Image thumbnail -->
                 <?php if ($images): ?>
                     <div class="profile-thumbs">
                         <?php foreach ($images as $img): ?>
