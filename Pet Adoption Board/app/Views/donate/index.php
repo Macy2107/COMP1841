@@ -11,7 +11,7 @@
   </div>
 </section>
 
-<section class="social">
+<section class="col-sm-7 social-row compact-field">
   <h2>Social networks</h2>
   <ul>
 
