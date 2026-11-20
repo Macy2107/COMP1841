@@ -1,6 +1,6 @@
 <?php $title = 'Donate'; ?>
-<section class="donate">
-  <img class="donate-photo" src="<?=BASE_URL?>/assets/images/rescue.png" alt="A volunteer comforting rescued dogs">
+<section class="col-img row g-4 align-items-center ">
+  <img class="shelter-image" src="<?=BASE_URL?>/assets/images/rescue.png" alt="A volunteer comforting rescued dogs">
 
   <div>
     <h1>Actions louder than words</h1>
