@@ -80,4 +80,12 @@ class ProfilesController extends Controller
         header('Location: /profiles/show/' . $pet['id']);
         exit;
     }
+
+    // URL: /profiles/donate  ->  ProfilesController::donate()
+    public function donate()
+    {
+        $this->view('profiles/donate', [
+            // data for the form, e.g. species list
+        ]);
+    }
 }
