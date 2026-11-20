@@ -11,9 +11,9 @@ class Database
         $connect = (require __DIR__ . "/../../config/config.php")["db"];
 
         $this->db = new PDO(
-            "mysql:unix_socket={$c['socket']};dbname={$c['name']};charset=utf8mb4",
-            $c["user"],
-            $c["pass"],
+            "mysql:unix_socket={$connect['socket']};dbname={$connect['name']};charset=utf8mb4",
+            $connect["user"],
+            $connect["pass"],
             [
                 PDO::ATTR_ERRMODE            => PDO::ERRMODE_EXCEPTION,
                 PDO::ATTR_DEFAULT_FETCH_MODE => PDO::FETCH_ASSOC,
