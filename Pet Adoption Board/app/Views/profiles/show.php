@@ -31,7 +31,7 @@ $adopted = ($pet["status"] ?? "") === "adopted";
                 <?php endif; ?>
             </div>
 
-            <div class="col-lg-6 row-cols-md-1 compact-field">
+            <div class="col-lg-6 row-gap-5">
                 <label class="profile-field"><span>Name</span>
                     <input type="text" readonly value="<?= e($pet["name"]) ?>"></label>
                 <label class="profile-field"><span>Type</span>
