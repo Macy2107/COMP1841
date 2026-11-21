@@ -3,7 +3,8 @@ namespace App\Controllers;
 
 use App\Core\Controller;
 use App\Models\Pet;
-use PDOException;
+use PDO;
+use PDOException; // Added ext-pdo in composer.json
 
 class ProfilesController extends Controller
 {
