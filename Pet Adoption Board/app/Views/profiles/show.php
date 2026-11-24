@@ -73,4 +73,20 @@ $adopted = ($pet["status"] ?? "") === "adopted";
             <?php endif; ?>
         </div>
     </div>
+<div class="profile-actions">
+    <?php if ($prevId): ?>
+        <a class="text-action" href="<?= BASE_URL ?>/profiles/show/<?= (int)$prevId ?>">click to previous profile</a>
+    <?php else: ?>
+        <span></span>
+    <?php endif; ?>
+
+    <form class="adopt-btn" method="post" action="<?= BASE_URL ?>/profiles/adopt/<?= $pet['id'] ?>">
+        <button type="submit">Adopt</button>
+    </form>
+
+    <?php if ($nextId): ?>
+        <a class="text-action" href="<?= BASE_URL ?>/profiles/show/<?= (int)$nextId ?>">click to next profile</a>
+    <?php else: ?>
+        <span></span>
+    <?php endif; ?>
 </div>
