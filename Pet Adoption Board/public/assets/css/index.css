@@ -86,6 +86,18 @@
     padding: 26px 0 18px;
 }
 
+header nav a,
+header nav a:hover,
+header nav a:focus,
+header nav a:visited,
+header nav a.active {
+    text-decoration: none;
+    border: 0;
+    outline: none;
+    box-shadow: none;
+}
+header nav a::after { display: none; }
+
 .nav-grid {
     display: grid;
     grid-template-columns: repeat(3, 1fr) auto;
