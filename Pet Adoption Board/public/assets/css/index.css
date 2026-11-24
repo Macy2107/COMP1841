@@ -1,7 +1,7 @@
 @import "bootstrap";
 
 @font-face {
-    font-family: "Inter:Extra Bold";
+    font-family: "Ubuntu Sans Mono:SemiBold";
     src: url("https://static.figma.com/font/Inter_1") format("woff2");
     font-style: normal;
     font-weight: 800;
