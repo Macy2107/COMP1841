@@ -421,8 +421,16 @@
     display: grid;
     grid-template-columns: 1fr auto 1fr;
     align-items: center;
-    gap: 30px;
-    padding: 18px 12px 0;
+    justify-content: center;
+    gap: 40px;
+}
+.profile-actions a,
+.profile-actions button {
+    font-family: inherit;
+    font-size: 1rem;          /* same size for all three */
+    font-weight: 700;
+    text-decoration: none;
+    white-space: nowrap;
 }
 .profile-actions a { color: #4f7a63; }
 .profile-actions button {
