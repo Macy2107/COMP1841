@@ -424,6 +424,16 @@
     gap: 30px;
     padding: 18px 12px 0;
 }
+.profile-actions a { color: #4f7a63; }
+.profile-actions button {
+    background: #83AF98;
+    color: #fff;              /* button font color */
+    border: 1px solid #000;
+    border-radius: 999px;
+    padding: 10px 32px;
+    cursor: pointer;
+}
+.profile-actions button:hover { background: #6f9a83; }
 
 .text-action {
     border: 0;
