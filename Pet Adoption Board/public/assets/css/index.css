@@ -489,7 +489,8 @@ header nav a::after { display: none; }
 
 .pet-details p {
     margin: 0;
-    font-weight: 500;
+    font-weight: 510;
+    font-family: "Ubuntu Sans Mono:Regular", monospace;
 }
 
 .pet-details b {
