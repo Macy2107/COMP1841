@@ -489,6 +489,7 @@ header nav a::after { display: none; }
 
 .pet-details p {
     margin: 0;
+    font-weight: 500;
 }
 
 .pet-details b {
