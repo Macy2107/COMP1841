@@ -119,4 +119,33 @@ class Pet
         $this->db->delete("pet_images", "pet_id", $id);
         $this->db->delete("pets", "id", $id);
     }
+
+    public function findForEmail($id)
+    {
+        $stmt = $this->db->db()->prepare(
+            'SELECT p.*, s.species_type, u.full_name, u.email AS user_email
+         FROM pets p
+         JOIN species s ON s.species_id = p.species_id
+         JOIN users u ON u.user_id = p.user_id
+         WHERE p.id = :id'
+        );
+        $stmt->execute([':id' => $id]);
+        return $stmt->fetch(PDO::FETCH_ASSOC);
+    }
+
+    public function findWithOwner(int $id) {
+        $sql = "SELECT p.*, s.species_type, s.species_type AS type,
+                   COALESCE(u.full_name, p.email) AS created_by,
+                   COALESCE(u.email, p.email)     AS owner_email,
+                   u.contact                      AS user_contact
+            FROM pets p
+            LEFT JOIN species s ON s.species_id = p.species_id
+            LEFT JOIN users u   ON u.email = p.email
+            WHERE p.id = :id";
+        $st = $this->db->db()->prepare($sql);
+        $st->execute([':id' => $id]);
+        return $st->fetch(PDO::FETCH_ASSOC) ?: null;
+    }
+
+
 }
