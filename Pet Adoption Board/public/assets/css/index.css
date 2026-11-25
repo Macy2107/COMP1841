@@ -112,6 +112,7 @@ header nav a::after { display: none; }
     margin: auto;
     border: 0;
     background: transparent;
+    text-decoration: none;
     color: #000;
     font-family: "Ubuntu Sans Mono:Regular", monospace;
     font-size: clamp(1.2rem, 2.08vw, 1.875rem);
