@@ -80,7 +80,8 @@ $adopted = ($pet["status"] ?? "") === "adopted";
         <span></span>
     <?php endif; ?>
 
-    <form class="adopt-btn" method="post" action="<?= BASE_URL ?>/profiles/adopt/<?= $pet['id'] ?>">
+    <form class="adopt-btn" method="post"
+          action="<?= BASE_URL ?>/profiles/adopt/<?= (int)$pet['id'] ?>">
         <button type="submit">Adopt</button>
     </form>
 
