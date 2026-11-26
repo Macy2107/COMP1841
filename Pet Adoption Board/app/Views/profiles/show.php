@@ -47,7 +47,7 @@ $adopted = ($pet["status"] ?? "") === "adopted";
                 <label class="profile-field"><span>Email</span>
                     <input type="text" readonly value="<?= e($users["email"] ?? "") ?>"></label>
                 <label class="profile-field"><span>Address</span>
-                    <input type="text" readonly value="<?= e($pet["address"] ?? "") ?>"></label>
+                    <input type="text" readonly value="<?= e($users["address"] ?? "") ?>"></label>
                 <label class="profile-field"><span>Story</span>
                     <textarea readonly><?= e($pet["story"] ?? "") ?></textarea></label>
             </div>
