@@ -85,8 +85,16 @@ class MyPostsController extends Controller
         ];
     }
 
-    private function imagesFromForm()
-    {
+    private function usersFromForm() {
+        return [
+            "full_name" => $_POST["full_name"],
+            "email" => $_POST["email"] ?? "",
+            "address" => $_POST["address"] ?? "",
+        ];
+    }
+
+
+    private function imagesFromForm() {
         return array_values(array_filter(array_map("trim", $_POST["images"] ?? [])));
     }
 }
