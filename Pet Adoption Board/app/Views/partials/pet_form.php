@@ -19,7 +19,7 @@ if (!$images) { $images = [["file_path" => ""]]; }   // always show at least one
             </label>
 
             <label class="compact-field">Type
-                <input type="text" name="type" required placeholder="Dog, cat, hamster..." value="<?= e($pet["type"] ?? "") ?>">
+                <input type="text" name="type" required placeholder="Dog, cat, hamster..." value="<?= e($pet["species_name"] ?? "") ?>">
             </label>
 
             <label class="compact-field">Gender
