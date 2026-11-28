@@ -24,7 +24,7 @@ $searchAction = BASE_URL . "/myposts";
 
             <div class="col-md-6 pet-details">
                 <p><b>Name:</b> <?= e($pet["name"]) ?></p>
-                <p><b>Species:</b> <?= e($pet["species_name"] ?? "") ?></p>
+                <p><b>Species:</b> <?= e($pet["species_type"] ?? "") ?></p>
                 <p><b>Age:</b> <?= e($pet["age"]) ?></p>
                 <p><b>Gender:</b> <?= e($pet["gender"]) ?></p>
                 <p><b>Status:</b> <?= e(ucfirst($pet["status"])) ?></p>
