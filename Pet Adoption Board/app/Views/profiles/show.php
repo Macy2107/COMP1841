@@ -93,3 +93,7 @@ $adopted = ($pet["status"] ?? "") === "adopted";
         <span></span>
     <?php endif; ?>
 </div>
+<div class="profile-actions">
+    <?php if ($prevId): ?>
+        <a class="text-action" style="margin-left: auto; margin-right: 35px;" href="<?= BASE_URL ?>/profiles/show/<?= (int)$prevId ?>">    Click to previous profile</a>
+    <?php endif; ?>
