@@ -1,12 +1,15 @@
-# -- Exported from db.diagram.io --
-CREATE TABLE `users` (
-  `user_id` int PRIMARY KEY AUTO_INCREMENT,
-  `full_name` varchar(100) NOT NULL,
-  `email` varchar(255) UNIQUE NOT NULL,
-  `contact` varchar(20) NOT NULL,
-  `address` varchar(255),
-  `created_at` timestamp NOT NULL DEFAULT (CURRENT_TIMESTAMP)
-);
+-- phpMyAdmin SQL Dump
+-- version 5.2.1
+-- https://www.phpmyadmin.net/
+--
+-- Host: localhost
+-- Generation Time: Nov 30, 2026 at 11:16 AM
+-- Server version: 10.4.28-MariaDB
+-- PHP Version: 8.2.4
+
+SET SQL_MODE = "NO_AUTO_VALUE_ON_ZERO";
+START TRANSACTION;
+SET time_zone = "+00:00";
 
 CREATE TABLE `species` (
   `species_id` int PRIMARY KEY AUTO_INCREMENT,
