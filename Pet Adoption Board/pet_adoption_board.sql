@@ -11,10 +11,21 @@ SET SQL_MODE = "NO_AUTO_VALUE_ON_ZERO";
 START TRANSACTION;
 SET time_zone = "+00:00";
 
-CREATE TABLE `species` (
-  `species_id` int PRIMARY KEY AUTO_INCREMENT,
-  `species_type` varchar(50) UNIQUE NOT NULL COMMENT 'Dog, Cat, Rabbit...'
-);
+
+/*!40101 SET @OLD_CHARACTER_SET_CLIENT=@@CHARACTER_SET_CLIENT */;
+/*!40101 SET @OLD_CHARACTER_SET_RESULTS=@@CHARACTER_SET_RESULTS */;
+/*!40101 SET @OLD_COLLATION_CONNECTION=@@COLLATION_CONNECTION */;
+/*!40101 SET NAMES utf8mb4 */;
+
+--
+-- Database: `pet_adoption_board`
+--
+
+-- --------------------------------------------------------
+
+--
+-- Table structure for table `pets`
+--
 
 CREATE TABLE `pets` (
   `id` int PRIMARY KEY AUTO_INCREMENT,
