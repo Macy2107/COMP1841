@@ -4,6 +4,8 @@ namespace App\Core;
 use App\Controllers\HomeController;
 use App\Controllers\MyPostsController;
 use App\Controllers\ProfilesController;
+use App\Models\Pet;
+use MailService;
 
 class App {
     public function run() {
@@ -43,6 +45,34 @@ class App {
             $controller->$method($id);
         } else {
             echo "Method not found: " . htmlspecialchars($method);
+            var_dump($id, $_SERVER['REQUEST_METHOD'], $_POST);
+            exit;
         }
+    }
+
+
+    public function adopt($id = 0) {
+        if (session_status() === PHP_SESSION_NONE) {
+            session_start();
+        }
+
+        $pet = (new Pet())->findWithOwner((int)$id);
+
+        if (!$pet) {
+            header('Location: /profiles');
+            exit;
+        }
+
+        $error = (new MailService())->sendAdoption($pet);
+
+        // Alert when click to the Adopt button and send email
+        if ($error === '') {
+            $_SESSION['alert'] = ['type' => 'success', 'msg' => 'Email sent to ' . $pet['email']];
+        } else {
+            $_SESSION['alert'] = ['type' => 'danger', 'msg' => 'Failed: ' . $error];
+        }
+
+        header('Location: /profiles/show/' . (int)$id);
+        exit;
     }
 }

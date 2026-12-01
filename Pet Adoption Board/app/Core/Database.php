@@ -3,8 +3,7 @@ namespace App\Core;
 
 use PDO;
 
-class Database
-{
+class Database {
     protected PDO $db;
 
     public function __construct() {
@@ -21,33 +20,29 @@ class Database
         );
     }
 
-    public function db()
-    {
+    public function db() {
         return $this->db;
     }
 
-    public function query($sql, $values = [])
-    {
+    public function query($sql, $values = []) {
         $stmt = $this->db->prepare($sql);
         $stmt->execute($values);
         return $stmt;
     }
 
-    public function find($table, $field, $value)
-    {
+    // [$table, $field, $value]
+    public function find($table, $field, $value) {
         return $this->query("SELECT * FROM `$table` WHERE `$field` = :v", ["v" => $value])->fetchAll();
     }
 
-    public function insert($table, $values)
-    {
+    public function insert($table, $values) {
         $cols = array_keys($values);
         $sql = "INSERT INTO `$table` (`" . implode("`,`", $cols) . "`) VALUES (:" . implode(",:", $cols) . ")";
         $this->query($sql, $values);
         return $this->db->lastInsertId();
     }
 
-    public function update($table, $key, $values)
-    {
+    public function update($table, $key, $values) {
         $set = [];
         foreach ($values as $col => $v) {
             if ($col !== $key) $set[] = "`$col` = :$col";
@@ -56,8 +51,7 @@ class Database
     }
 
     // Empty id = add new, otherwise edit
-    public function save($table, $key, $values)
-    {
+    public function save($table, $key, $values) {
         if (empty($values[$key])) {
             unset($values[$key]);
             return $this->insert($table, $values);
@@ -66,8 +60,8 @@ class Database
         return $values[$key];
     }
 
-    public function delete($table, $field, $value)
-    {
+    public function delete($table, $field, $value) {
         $this->query("DELETE FROM `$table` WHERE `$field` = :v", ["v" => $value]);
     }
+
 }

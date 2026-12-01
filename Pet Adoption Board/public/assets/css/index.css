@@ -1,7 +1,7 @@
 @import "bootstrap";
 
 @font-face {
-    font-family: "Ubuntu Sans Mono:SemiBold";
+    font-family: "Ubuntu Sans Mono:Bold";
     src: url("https://static.figma.com/font/Inter_1") format("woff2");
     font-style: normal;
     font-weight: 800;
@@ -355,6 +355,8 @@ header nav a::after { display: none; }
     font-family: "Ubuntu Sans Mono:Bold", monospace;
     font-size: clamp(1.05rem, 1.8vw, 1.6rem);
     font-weight: 700;
+    justify-content: center;
+    justify-items: center;
 }
 
 .gallery-card span {
@@ -567,27 +569,105 @@ header nav a::after { display: none; }
     font-weight: 600;
 }
 
-.social-row {
-    max-width: 900px;
+/* Donate Page */
+.donate-hero {
+    max-width: 1260px;
     margin-inline: auto;
-    text-align: center;
+    padding-top: 46px;
+    padding-bottom: 28px;
 }
 
-.social-row a {
+.shelter-image {
+    width: 100%;
+    aspect-ratio: 616 / 411;
+    border-radius: 30px;
+    object-fit: cover;
+    display: block;
+}
+
+.donate-content h1 {
+    color: var(--sage);
+    font-family: "Ubuntu Sans Mono:Bold", monospace;
+    font-size: clamp(2.5rem, 4.2vw, 3.8rem);
+    font-weight: 700;
+    line-height: 1.2;
+    margin-bottom: 24px;
+}
+
+.donate-cta-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+}
+
+.donate-content p {
+    font-family: "Ubuntu Sans Mono:SemiBold", monospace;
+    font-size: clamp(1.3rem, 2.1vw, 1.9rem);
+    font-weight: 600;
+    line-height: 1.45;
+    margin: 0;
+    max-width: 310px;
+}
+
+.qr-image {
+    width: 185px;
+    height: 205px;
+    background: #fff;
+    border: 1px solid #752525;
+    padding: 8px;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.qr-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    display: block;
+}
+
+/* Social Networks */
+.social-row {
+    max-width: 1260px;
+    margin: 36px auto 48px;
+}
+
+.social-row h2 {
+    margin: 0 0 28px;
+    font-family: "Ubuntu Sans Mono:SemiBold", monospace;
+    font-size: clamp(1.8rem, 2.8vw, 2.5rem);
+    font-weight: 600;
+    text-align: left;
+}
+
+.social-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+}
+
+.social-list a {
     display: inline-flex;
     flex-direction: column;
     align-items: center;
     color: #000;
     font-family: "Ubuntu Sans Mono:SemiBold", monospace;
-    font-size: 2rem;
+    font-size: 1.75rem;
     font-weight: 600;
     text-decoration: none;
 }
 
-.social-row img {
-    width: 145px;
-    height: 145px;
-    margin-bottom: 8px;
+.social-list img {
+    width: 120px;
+    height: 120px;
+    margin-bottom: 10px;
+    object-fit: contain;
 }
 
 button {
@@ -765,3 +845,4 @@ textarea:focus-visible {
 .gallery-card .post-video { aspect-ratio: 1.4; border-radius: 30px; }
 .gallery-card { text-decoration: none; }
 .gallery-card small { display: block; color: var(--sage); }
+

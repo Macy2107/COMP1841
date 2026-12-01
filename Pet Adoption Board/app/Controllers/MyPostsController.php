@@ -5,15 +5,13 @@ use App\Core\Controller;
 use App\Models\Pet;
 use PDOException;
 
-class MyPostsController extends Controller
-{
+class MyPostsController extends Controller {
     private Pet $pet;
 
     public function __construct() { $this->pet = new Pet(); }
 
     // /myposts  and  /myposts?q=cat
-    public function index($id = null)
-    {
+    public function index() {
         try {
             $q = trim($_GET["q"] ?? "");
             $this->render("myposts/index", [
@@ -26,11 +24,10 @@ class MyPostsController extends Controller
         }
     }
 
-    public function create($id = null)
-    {
+    public function create() {
         try {
             if (isset($_POST["name"])) {
-                $this->pet->save($this->petFromForm(), $this->imagesFromForm());
+                $this->pet->save($this->petFromForm(), $this->imagesFromForm(), $this->usersFromForm());
                 $this->redirect("/myposts");
             }
             $this->render("myposts/create", ["title" => "Add a new pet"]);
@@ -39,11 +36,11 @@ class MyPostsController extends Controller
         }
     }
 
-    public function edit($id = null)
-    {
+    public function edit($id = null) {
+        // Search bar results
         try {
             if (isset($_POST["name"])) {
-                $this->pet->save($this->petFromForm(), $this->imagesFromForm());
+                $this->pet->save($this->petFromForm(), $this->imagesFromForm(), $this->usersFromForm());
                 $this->redirect("/myposts");
             }
             $pet = $this->pet->find($id);
@@ -51,6 +48,8 @@ class MyPostsController extends Controller
                 $this->error("Pet not found");
                 return;
             }
+
+            // Render Edit view
             $this->render("myposts/edit", [
                 "title"  => "Edit pet",
                 "pet"    => $pet,
@@ -61,8 +60,7 @@ class MyPostsController extends Controller
         }
     }
 
-    public function delete($id = null)
-    {
+    public function delete() {
         try {
             $this->pet->delete($_POST["id"]);
             $this->redirect("/myposts");
@@ -71,16 +69,13 @@ class MyPostsController extends Controller
         }
     }
 
-    private function petFromForm()
-    {
+    private function petFromForm() {
         return [
             "id"      => $_POST["id"] ?? "",
             "name"    => $_POST["name"],
             "type"    => $_POST["type"] ?? "",
             "age"     => $_POST["age"] ?? "",
             "gender"  => $_POST["gender"] ?? "",
-            "email"   => $_POST["email"] ?? "",
-            "address" => $_POST["address"] ?? "",
             "story"   => $_POST["story"] ?? "",
         ];
     }
@@ -92,7 +87,6 @@ class MyPostsController extends Controller
             "address" => $_POST["address"] ?? "",
         ];
     }
-
 
     private function imagesFromForm() {
         return array_values(array_filter(array_map("trim", $_POST["images"] ?? [])));

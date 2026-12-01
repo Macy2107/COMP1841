@@ -9,7 +9,11 @@ return [
         "socket" => "/Applications/XAMPP/xamppfiles/var/mysql/mysql.sock",
     ],
     "mail" => [
+        "host" => "stmp.gmail.com",
         "username" => "macy.buihuynh@gmail.com",
-        "password" => "Macybb123"
+        "password" => "qvqb wbkd qnif jmge",
+        "port" => 587,
+        "encryption" => "tls",
+        "save_copy"  => true,
     ]
 ];

@@ -5,11 +5,9 @@ use App\Core\Controller;
 use App\Models\Pet;
 use PDOException;
 
-class HomeController extends Controller
-{
-    // Home page: banner, form + Lucy, and the pets waiting for a home
-    public function index($id = null)
-    {
+class HomeController extends Controller {
+    // Home page: banner with Lucy, and the pets waiting for a home
+    public function index() {
         try {
             $pets = new Pet();
 
@@ -23,8 +21,7 @@ class HomeController extends Controller
         }
     }
 
-    public function donate($id = null)
-    {
+    public function donate() {
         $this->renderView('donate/index', ['title' => 'Donate']);
     }
 }

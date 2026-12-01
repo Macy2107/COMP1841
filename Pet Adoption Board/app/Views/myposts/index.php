@@ -3,12 +3,10 @@
 /** @var string $q */
 $searchAction = BASE_URL . "/myposts";
 ?>
+<div class="posts-head col-sm-8">
+    <?php include __DIR__ . "/../partials/search_bar.php"; ?>
+</div>
 <div class="container posts-page">
-
-    <div class="posts-head">
-        <?php include __DIR__ . "/../partials/search_bar.php"; ?>
-        <a class="small-pill pill-sm" href="<?= BASE_URL ?>/myposts/create">+ Add New Pet Post</a>
-    </div>
 
     <?php if (!$pets): ?>
         <p class="empty-message"><?= $q !== "" ? "No pets match “" . e($q) . "”." : "You have no pet posts yet." ?></p>
@@ -36,10 +34,9 @@ $searchAction = BASE_URL . "/myposts";
                 <form method="post" action="<?= BASE_URL ?>/myposts/delete"
                       onsubmit="return confirm('Delete this post?')">
                     <input type="hidden" name="id" value="<?= (int)$pet["id"] ?>">
-                    <button type="submit" class="small-pill pill-sm pill-danger">Delete</button>
+                    <button type="submit" class="small-pill pill-sm">Delete</button>
                 </form>
             </div>
-
         </div>
     <?php endforeach; ?>
 </div>

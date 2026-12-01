@@ -3,12 +3,17 @@
 /** @var array $images */
 /** @var int|null $prevId */
 /** @var int|null $nextId */
-$first  = array_shift($images);   // first image big, the rest as thumbnails
-$adopted = ($pet["status"] ?? "") === "adopted";
+
+$first   = array_shift($images);   // first image big, the rest as thumbnails
+$adopted = strtolower($pet["status"] ?? "") === "adopted";
 ?>
+<?php if (!empty($_SESSION['alert'])): ?>
+    <div class="alert alert-<?= e($_SESSION['alert']['type']) ?>"><?= e($_SESSION['alert']['msg']) ?></div>
+    <?php unset($_SESSION['alert']); ?>
+<?php endif; ?>
 <div class="container profile-page">
     <div class="profile-card">
-        <div class="row g-4">
+        <div class="row g-6">
 
             <div class="col-lg-6">
                 <?php if ($first): ?>
@@ -28,72 +33,47 @@ $adopted = ($pet["status"] ?? "") === "adopted";
 
                 <?php if (!empty($pet["created_at"])): ?>
                     <p class="created-date">Posted on <?= e(date("d M Y", strtotime($pet["created_at"]))) ?></p>
+                    <?php if (!empty($pet["owner_name"])): ?>
+                        <p class="created-date">by <?= e($pet["owner_name"]) ?></p>
+                    <?php endif; ?>
                 <?php endif; ?>
             </div>
 
             <div class="col-lg-6 row-gap-5">
-                <label class="profile-field"><span>Name</span>
-                    <input type="text" readonly value="<?= e($pet["name"]) ?>"></label>
+                <label class="profile-field"><span>Pet Name</span>
+                    <input type="text" readonly value="<?= e($pet["name"] ?? "") ?>"></label>
                 <label class="profile-field"><span>Owner</span>
-                    <input type="text" readonly value="<?= e($users["full_name"])?>"></label>
+                    <input type="text" readonly value="<?= e($pet["owner_name"] ?? "") ?>"></label>
                 <label class="profile-field"><span>Type</span>
                     <input type="text" readonly value="<?= e($pet["species_name"] ?? "") ?>"></label>
                 <label class="profile-field"><span>Age</span>
-                    <input type="text" readonly value="<?= e($pet["age"]) ?>"></label>
+                    <input type="text" readonly value="<?= e($pet["age"] ?? "") ?>"></label>
                 <label class="profile-field"><span>Gender</span>
-                    <input type="text" readonly value="<?= e($pet["gender"]) ?>"></label>
+                    <input type="text" readonly value="<?= e($pet["gender"] ?? "") ?>"></label>
                 <label class="profile-field"><span>Status</span>
-                    <input type="text" readonly value="<?= e(ucfirst($pet["status"])) ?>"></label>
+                    <input type="text" readonly value="<?= e(ucfirst($pet["status"] ?? "")) ?>"></label>
                 <label class="profile-field"><span>Email</span>
-                    <input type="text" readonly value="<?= e($users["email"] ?? "") ?>"></label>
+                    <input type="email" readonly value="<?= e($pet["email"] ?? "") ?>"></label>
                 <label class="profile-field"><span>Address</span>
-                    <input type="text" readonly value="<?= e($users["address"] ?? "") ?>"></label>
+                    <input type="text" readonly value="<?= e($pet["address"] ?? "") ?>"></label>
                 <label class="profile-field"><span>Story</span>
                     <textarea readonly><?= e($pet["story"] ?? "") ?></textarea></label>
             </div>
-
-        </div>
-
-        <div class="profile-actions">
-            <?php if ($prevId): ?>
-                <a class="text-action" href="<?= BASE_URL ?>/profiles/show/<?= (int)$prevId ?>">click to previous profile</a>
-            <?php else: ?>
-                <span></span>
-            <?php endif; ?>
-
-            <form method="post" action="<?= BASE_URL ?>/profiles/adopt" class="m-0">
-                <input type="hidden" name="id" value="<?= (int)$pet["id"] ?>">
-                <button type="submit" class="adopt-btn" <?= $adopted ? "disabled" : "" ?>>
-                    <?= $adopted ? "Adopted" : "Adopt" ?>
-                </button>
-            </form>
-
-            <?php if ($nextId): ?>
-                <a class="text-action" href="<?= BASE_URL ?>/profiles/show/<?= (int)$nextId ?>">click to next profile</a>
-            <?php else: ?>
-                <span></span>
-            <?php endif; ?>
         </div>
     </div>
-<div class="profile-actions">
-    <?php if ($prevId): ?>
-        <a class="text-action" href="<?= BASE_URL ?>/profiles/show/<?= (int)$prevId ?>">click to previous profile</a>
-    <?php else: ?>
-        <span></span>
-    <?php endif; ?>
-
-    <form class="adopt-btn" method="post"
-          action="<?= BASE_URL ?>/profiles/adopt/<?= (int)$pet['id'] ?>">
-        <button type="submit">Adopt</button>
-    </form>
-
-    <?php if ($nextId): ?>
-        <a class="text-action" href="<?= BASE_URL ?>/profiles/show/<?= (int)$nextId ?>">click to next profile</a>
-    <?php else: ?>
-        <span></span>
-    <?php endif; ?>
 </div>
 <div class="profile-actions">
     <?php if ($prevId): ?>
         <a class="text-action" style="margin-left: auto; margin-right: 35px;" href="<?= BASE_URL ?>/profiles/show/<?= (int)$prevId ?>">    Click to previous profile</a>
     <?php endif; ?>
+
+    <form method="post" action="<?= BASE_URL ?>/profiles/adopt/<?= (int)$pet['id'] ?>">
+        <button type="submit" class="adopt-btn" <?= $adopted ? 'disabled' : '' ?>>
+            <?= $adopted ? 'Adopted' : 'Adopt' ?>
+        </button>
+    </form>
+
+    <?php if ($nextId): ?>
+        <a href="<?= BASE_URL ?>/profiles/show/<?= (int)$nextId ?>">Click to next profile</a>
+    <?php endif; ?>
+</div>
