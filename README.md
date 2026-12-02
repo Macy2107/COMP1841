@@ -27,11 +27,12 @@ Coursework link [coursework](https://github.com/Macy2107/COMP1841/blob/d4d522ffb
 ## 🛠️ Built With
  
 - **HTML5** — semantic structure
-- **CSS3** — @media for responsiveness
+- **CSS** — @media for responsiveness
 - **PHP (symfony)** — Handle user logic
 - **Bootstrap 5** — utility classes and icon set (Bootstrap Icons)
 - **Google Fonts** — Ubuntu Sans Mono, sans serif
-- 
+- **PDO Connection** - XAMPP, MySQL, monitor at PHPMyAdmin Server, Apache Server, MariaDB
+  
 ## 📁 Project Structure (using MVC)
  
 ```
