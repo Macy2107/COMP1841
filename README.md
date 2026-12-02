@@ -2,7 +2,7 @@
  
 A university coursework project using PHP symfony, Boostrap 5, and modern MVC structure
 
-![image alt]()
+![image alt]("Screenshot 2026-12-02 at 10.23.53.png")
  
 ## 🚀 Getting Started
  
