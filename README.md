@@ -85,6 +85,7 @@ A university coursework project using PHP symfony, Boostrap 5, and modern MVC st
  
 Based on Figma prototypes, with light and pastel mint and milk white color palette, easy-to-read, medium-level contrast
 ![color & typo](https://github.com/Macy2107/COMP1841/blob/main/Screenshot%202026-12-02%20at%2010.39.52.png?raw=true)
+[figma link](https://www.figma.com/design/Vkhp5xYgchCpaZn3eekVEl/Wireframes_Web_Programming_1?node-id=0-1&t=FLoX5zbquFEnM4Y4-0)
 
 ## 📋 To-Do / Future Improvements
  
