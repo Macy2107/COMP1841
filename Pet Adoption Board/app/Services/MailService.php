@@ -39,7 +39,7 @@ class MailService {
                 . '<span style="color:#000000;">' . htmlspecialchars((string) $value) . '</span></p>';
         }
         $body .= '<i style="font-family:Arial,sans-serif;color:#752525;font-weight:bold;margin-top:16px;">'
-            . 'Confirmation successful: The pet owner will reach you out asap 😊!! <br>
+            . 'Confirmation successful: The pet adopter will reach you out asap 😊!! <br>
                Thank you for using our adoption service, your contribution means a lot for us !!!</i>';
 
         $subject = 'Adoption request for ' . $pet['name'];
