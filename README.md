@@ -3,6 +3,8 @@
 A university coursework project using PHP symfony, Boostrap 5, and modern MVC structure
 
 ![homepage](https://github.com/Macy2107/COMP1841/blob/main/Screenshot%202026-12-02%20at%2010.23.53.png?raw=true)
+
+![donate]()
  
 ## 🚀 Getting Started
  
