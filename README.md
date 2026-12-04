@@ -1,6 +1,6 @@
 # Pet Adoption Board 🏠🐶🐱
  
-A university coursework project using PHP symfony, Boostrap 5, and modern MVC structure
+A university coursework project using PHP symfony, Boostrap @5.3.3, SMTP with TLS encryption for PHPEmail Service, and modern MVC structure
 
 Coursework link [coursework](https://github.com/Macy2107/COMP1841/blob/d4d522ffbc0a8ed6c1e5e011350e31dea0f68ae3/001512587_Bui_My_COMP1841_2026%2001%2012%20(4).pdf)
 
@@ -98,7 +98,7 @@ Based on Figma prototypes, with light and pastel mint and milk white color palet
 - [ ] Chat box, community support to connect with people instantly
 
 ## 🩵 Project Disclaimer
-[disclaimer & information here ]()
+[disclaimer & information here ](https://github.com/Macy2107/COMP1841/blob/b60e9b04db128ae24a88bb093bf08c571824e3b0/Project%20Disclaimer.pdf)
 
 ## 📬 Contact
  
