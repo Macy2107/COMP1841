@@ -97,6 +97,9 @@ Based on Figma prototypes, with light and pastel mint and milk white color palet
 - [ ] Register form, login/signup
 - [ ] Chat box, community support to connect with people instantly
 
+## 🩵 Project Disclaimer
+[disclaimer & information here ]()
+
 ## 📬 Contact
  
 Find me via the links on the [Contact page](./contact.html) — LinkedIn, GitHub, or email.
