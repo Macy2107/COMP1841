@@ -100,6 +100,10 @@ Based on Figma prototypes, with light and pastel mint and milk white color palet
 ## 🩵 Project Disclaimer
 [disclaimer & information here ](https://github.com/Macy2107/COMP1841/blob/b60e9b04db128ae24a88bb093bf08c571824e3b0/Project%20Disclaimer.pdf)
 
+## ❌ Warning
+Please do not delete my other files I added as the homepage, donation page, coursework link, project disclaimer link, except of you had already downloaded the project
+Due to the README most-necessary information must be displayed with these components
+
 ## 📬 Contact
  
 Find me via the links on the [Contact page](./contact.html) — LinkedIn, GitHub, or email.
