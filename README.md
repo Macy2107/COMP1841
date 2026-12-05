@@ -96,6 +96,7 @@ Based on Figma prototypes, with light and pastel mint and milk white color palet
 - [ ] GDPR compliances, cookies configurations
 - [ ] Register form, login/signup
 - [ ] Chat box, community support to connect with people instantly
+- [ ] Status (Pending, Available, Adopted, Cancelled)
 
 ## 🩵 Project Disclaimer
 [disclaimer & information here ](https://github.com/Macy2107/COMP1841/blob/b60e9b04db128ae24a88bb093bf08c571824e3b0/Project%20Disclaimer.pdf)
